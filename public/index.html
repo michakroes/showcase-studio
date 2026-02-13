@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Showcase Studio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100' height='100' rx='20' fill='%23fff'/%3E%3Cg clip-path='url(%23c)'%3E%3Cpath d='M29.236 33.96h11.736V21.98V10h-11.736H17.5v11.98h11.736v11.98z' fill='%23000'/%3E%3Cpath d='M65.706 49.022v-1.882c11.501-1.641 14.494-9.405 14.494-17.042 0-9.456-6.332-19.682-21.5-20.06H48.787v11.942h9.412c8.273.14 10.03 5.618 9.893 9.936-.284 9.67-4.538 9.948-11.86 10.162H29.236V90h28.06C76.169 90 82.5 79.08 82.5 67.68c0-9.746-3.34-16.904-16.794-18.671v.013zM57.643 77.931H41.182V53.73h16.46c9.944 0 13.147 1.919 13.147 12.296 0 8.724-3.203 11.892-13.147 11.892v.012z' fill='%23000'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect width='65' height='80' fill='%23fff' transform='translate(17.5 10)'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: #0a0a0a;
+            color: #e0e0e0;
+        }
+
+        /* Header */
+        .header {
+            height: 56px;
+            background: #141414;
+            border-bottom: 1px solid #2a2a2a;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .logo {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-separator {
+            color: #404040;
+            font-weight: 300;
+            font-size: 18px;
+            margin: 0 2px;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dropdown-btn {
+            padding: 6px 12px;
+            background: #1f1f1f;
+            border: 1px solid #2a2a2a;
+            border-radius: 6px;
+            color: #e0e0e0;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .dropdown-btn:hover {
+            background: #252525;
+            border-color: #333333;
+        }
+
+        .dropdown-arrow {
+            font-size: 10px;
+            color: #707070;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .header-btn {
+            padding: 6px 14px;
+            background: transparent;
+            border: 1px solid #2a2a2a;
+            border-radius: 6px;
+            color: #a0a0a0;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .header-btn:hover {
+            background: #1f1f1f;
+            border-color: #333333;
+            color: #e0e0e0;
+        }
+
+        .icon-btn {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            height: calc(100vh - 56px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 360px;
+            background: #0f0f0f;
+            border-right: 1px solid #2a2a2a;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .sidebar-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .sidebar-subtitle {
+            font-size: 12px;
+            color: #707070;
+            line-height: 1.4;
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .chat-message {
+            display: flex;
+            gap: 12px;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #3366ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .message-role {
+            font-size: 11px;
+            color: #707070;
+            margin-bottom: 6px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .message-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #d0d0d0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .user-message .message-avatar {
+            background: #2a2a2a;
+        }
+
+        .chat-input-container {
+            padding: 20px;
+            border-top: 1px solid #2a2a2a;
+        }
+
+        .chat-input {
+            width: 100%;
+            padding: 12px 14px;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 13px;
+            resize: none;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #3366ff;
+            background: #1f1f1f;
+        }
+
+        .chat-input::placeholder {
+            color: #505050;
+        }
+
+        .chat-actions {
+            margin-top: 12px;
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .send-btn {
+            padding: 8px 18px;
+            background: #3366ff;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .send-btn:hover {
+            background: #2952cc;
+        }
+
+        .send-btn:disabled {
+            background: #2a2a2a;
+            cursor: not-allowed;
+            color: #505050;
+        }
+
+        /* App Section */
+        .app-section {
+            flex: 1;
+            background: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .app-header {
+            padding: 14px 24px;
+            background: #141414;
+            border-bottom: 1px solid #2a2a2a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .app-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .app-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .app-control-btn {
+            padding: 6px 12px;
+            background: transparent;
+            border: 1px solid #2a2a2a;
+            border-radius: 6px;
+            color: #a0a0a0;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .app-control-btn:hover {
+            background: #1f1f1f;
+            border-color: #333333;
+            color: #e0e0e0;
+        }
+
+        .iframe-container {
+            flex: 1;
+            position: relative;
+            background: white;
+        }
+
+        .app-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            gap: 12px;
+        }
+
+        .loading-spinner {
+            width: 32px;
+            height: 32px;
+            border: 2px solid #2a2a2a;
+            border-top-color: #3366ff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .loading-text {
+            font-size: 13px;
+            color: #707070;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #505050;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        .empty-text {
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #707070;
+            font-weight: 500;
+        }
+
+        .empty-subtext {
+            font-size: 12px;
+            color: #505050;
+        }
+
+        /* Streaming indicator */
+        .streaming-indicator {
+            display: inline-block;
+            width: 6px;
+            height: 14px;
+            background: #3366ff;
+            margin-left: 2px;
+            animation: blink 0.8s infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .error-text {
+            color: #f56565;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #333333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0)">
+                            <path d="M29.2361 33.9607H40.9722V21.9803V9.99988H29.2361H17.5V21.9803H29.2361V33.9607Z" fill="white"/>
+                            <path d="M65.7058 49.0215V47.1404C77.207 45.4993 80.1997 37.7354 80.1997 30.0977C80.1997 20.6421 73.8679 10.4164 58.1992 10.0377H48.788V21.9803H58.1992C66.4726 22.1191 68.2287 27.5981 68.0926 31.9156C67.8082 41.5858 63.554 41.8635 56.2328 42.0781H29.2361V89.9998H57.2964C76.1682 89.9998 82.5 79.0798 82.5 67.6801C82.5 57.9342 79.1609 50.7762 65.7058 49.0088V49.0215ZM57.6427 77.931H41.1824V53.7303H57.6427C67.5856 53.7303 70.7886 55.6492 70.7886 66.0264C70.7886 74.7497 67.5856 77.9184 57.6427 77.9184V77.931Z" fill="white"/>
+                        </g>
+                        <defs><clipPath id="clip0"><rect width="65" height="80" fill="white" transform="translate(17.5 9.99988)"/></clipPath></defs>
+                    </svg>
+                </div>
+                <div class="logo">Backbase</div>
+                <span class="logo-separator">/</span>
+                <div class="logo" style="color: #a0a0a0; font-weight: 400;">Showcase Studio</div>
+            </div>
+            <div class="header-nav">
+                <div class="app-dropdown">
+                    <button class="dropdown-btn">
+                        <span>Retail Banking</span>
+                        <span class="dropdown-arrow">&#9660;</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="header-controls">
+            <button class="header-btn" id="undoBtn" title="Undo last change">Undo</button>
+            <button class="header-btn" id="clearChat">Clear Chat</button>
+            <button class="header-btn" id="exportCode">Export</button>
+            <button class="header-btn icon-btn" title="Profile">&#128100;</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">Code Assistant</div>
+                <div class="sidebar-subtitle">Make changes to the Retail Banking app using natural language</div>
+            </div>
+            <div class="chat-container" id="chatContainer">
+                <div class="chat-message">
+                    <div class="message-avatar">&#129302;</div>
+                    <div class="message-content">
+                        <div class="message-role">Assistant</div>
+                        <div class="message-text">Hi! I'm connected to Claude and can modify your Retail Banking app in real-time. Try asking me to:
+
+&#8226; Change the branding colors
+&#8226; Add a new payment type
+&#8226; Modify the dashboard layout
+&#8226; Create a new page
+&#8226; Update navigation
+&#8226; Add new components</div>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <textarea
+                    class="chat-input"
+                    id="chatInput"
+                    rows="3"
+                    placeholder="Describe changes to the app..."
+                ></textarea>
+                <div class="chat-actions">
+                    <button class="send-btn" id="sendBtn">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Section -->
+        <div class="app-section">
+            <div class="app-header">
+                <div class="app-title">Retail Banking</div>
+                <div class="app-controls">
+                    <button class="app-control-btn" id="reloadBtn">&#8635; Reload</button>
+                    <button class="app-control-btn" id="fullscreenBtn">&#9974; Fullscreen</button>
+                </div>
+            </div>
+            <div class="iframe-container">
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">&#127974;</div>
+                    <div class="empty-text">Ready to preview</div>
+                    <div class="empty-subtext">The Retail Banking app will load here</div>
+                </div>
+                <iframe class="app-iframe" id="appIframe" sandbox="allow-scripts allow-same-origin"></iframe>
+                <div class="loading-overlay" id="loadingOverlay">
+                    <div class="loading-spinner"></div>
+                    <div class="loading-text">Building app...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        const initialComponents = await fetch('./initial-components.json').then(r => r.json());
+
+        // ── State ──────────────────────────────────────────────
+        let componentRegistry = new Map();
+        let conversationHistory = [];
+        let isStreaming = false;
+        let previousRegistrySnapshot = null;
+        let currentBlobUrl = null;
+
+        // ── DOM refs ───────────────────────────────────────────
+        const chatContainer = document.getElementById('chatContainer');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const appIframe = document.getElementById('appIframe');
+        const emptyState = document.getElementById('emptyState');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const undoBtn = document.getElementById('undoBtn');
+
+        // ── Component Registry ─────────────────────────────────
+        function loadInitialComponents() {
+            componentRegistry.clear();
+            for (const comp of initialComponents) {
+                componentRegistry.set(comp.id, { ...comp });
+            }
+        }
+
+        function getComponentsArray() {
+            return Array.from(componentRegistry.values()).map(c => ({
+                id: c.id,
+                name: c.name,
+                description: c.description,
+                code: c.code
+            }));
+        }
+
+        function snapshotRegistry() {
+            return new Map(
+                Array.from(componentRegistry.entries()).map(([k, v]) => [k, { ...v }])
+            );
+        }
+
+        // ── Rendering Pipeline ─────────────────────────────────
+        function assembleApp() {
+            const stylesComp = componentRegistry.get('app-styles');
+            const dataComp = componentRegistry.get('app-data');
+
+            // Collect all component code in dependency order
+            // app-data and app-styles first, then components, app-shell last
+            const orderedComponents = [];
+
+            if (dataComp) orderedComponents.push(dataComp.code);
+            if (stylesComp) orderedComponents.push(stylesComp.code);
+
+            for (const [id, comp] of componentRegistry) {
+                if (id === 'app-data' || id === 'app-styles' || id === 'app-shell') continue;
+                orderedComponents.push(comp.code);
+            }
+
+            const appShell = componentRegistry.get('app-shell');
+            if (appShell) orderedComponents.push(appShell.code);
+
+            const appCode = orderedComponents.join('\n\n');
+
+            const parts = [
+                '<!DOCTYPE html>',
+                '<html lang="en">',
+                '<head>',
+                '    <meta charset="UTF-8">',
+                '    <meta name="viewport" content="width=device-width, initial-scale=1.0">',
+                '    <title>Retail Banking - Backbase</title>',
+                '</head>',
+                '<body>',
+                '    <div id="root"></div>',
+                '    <script type="module">',
+                '        import { h, render } from "https://esm.sh/preact@10.25.4";',
+                '        import { useState, useEffect, useRef, useMemo, useCallback } from "https://esm.sh/preact@10.25.4/hooks";',
+                '        import htm from "https://esm.sh/htm@3.1.1";',
+                '        const html = htm.bind(h);',
+                '',
+                '        try {',
+                appCode,
+                '',
+                '            // Inject styles',
+                '            const styleEl = document.createElement("style");',
+                '            styleEl.textContent = APP_STYLES;',
+                '            document.head.appendChild(styleEl);',
+                '',
+                '            render(html`<${AppShell} />`, document.getElementById("root"));',
+                '        } catch (err) {',
+                '            document.getElementById("root").innerHTML =',
+                '                \'<div style="padding:40px;color:#e53e3e;font-family:monospace;">\' +',
+                '                \'<h2>Build Error</h2><pre>\' + err.message + \'</pre></div>\';',
+                '            window.parent.postMessage({ type: "build-error", message: err.message }, "*");',
+                '        }',
+                '    <' + '/script>',
+                '</body>',
+                '</html>'
+            ];
+            return parts.join('\n');
+        }
+
+        function renderApp() {
+            const htmlDoc = assembleApp();
+
+            // Clean up previous blob URL
+            if (currentBlobUrl) {
+                URL.revokeObjectURL(currentBlobUrl);
+            }
+
+            const blob = new Blob([htmlDoc], { type: 'text/html' });
+            currentBlobUrl = URL.createObjectURL(blob);
+
+            loadingOverlay.style.display = 'flex';
+            loadingOverlay.querySelector('.loading-text').textContent = 'Building app...';
+
+            appIframe.src = currentBlobUrl;
+            appIframe.onload = () => {
+                loadingOverlay.style.display = 'none';
+            };
+
+            // Fallback: hide loading after 5s (in case CDN imports are slow)
+            setTimeout(() => {
+                loadingOverlay.style.display = 'none';
+            }, 5000);
+        }
+
+        // ── Chat UI ────────────────────────────────────────────
+        function addMessage(role, text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${role === 'user' ? 'user-message' : ''}`;
+
+            const avatar = role === 'user' ? '&#128100;' : '&#129302;';
+            const roleText = role === 'user' ? 'You' : 'Assistant';
+
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${avatar}</div>
+                <div class="message-content">
+                    <div class="message-role">${roleText}</div>
+                    <div class="message-text"></div>
+                </div>
+            `;
+
+            // Set text content safely (avoids XSS)
+            messageDiv.querySelector('.message-text').textContent = text;
+
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            return messageDiv;
+        }
+
+        function createStreamingMessage() {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-message';
+            messageDiv.innerHTML = `
+                <div class="message-avatar">&#129302;</div>
+                <div class="message-content">
+                    <div class="message-role">Assistant</div>
+                    <div class="message-text"><span class="streaming-indicator"></span></div>
+                </div>
+            `;
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            return messageDiv;
+        }
+
+        function updateStreamingMessage(msgEl, text) {
+            const textEl = msgEl.querySelector('.message-text');
+            // During streaming, show a cleaned preview (hide raw component blocks)
+            const displayText = getDisplayText(text);
+            textEl.textContent = displayText;
+
+            // Add streaming cursor
+            const cursor = document.createElement('span');
+            cursor.className = 'streaming-indicator';
+            textEl.appendChild(cursor);
+
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function finalizeStreamingMessage(msgEl, text) {
+            const textEl = msgEl.querySelector('.message-text');
+            const displayText = getDisplayText(text);
+            textEl.textContent = displayText || 'App updated.';
+        }
+
+        function getDisplayText(fullResponse) {
+            // Remove :::component blocks from display
+            return fullResponse
+                .replace(/:::component\s+id="[^"]*"[^\n]*\n[\s\S]*?:::/g, '')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+        }
+
+        // ── Response Parsing ───────────────────────────────────
+        function parseComponentBlocks(fullResponse) {
+            const blocks = [];
+            const regex = /:::component\s+id="([^"]+)"[^\n]*\n([\s\S]*?):::/g;
+            let match;
+            while ((match = regex.exec(fullResponse)) !== null) {
+                blocks.push({
+                    id: match[1],
+                    code: match[2].trim()
+                });
+            }
+            return blocks;
+        }
+
+        function applyComponentUpdates(blocks) {
+            if (blocks.length === 0) return false;
+
+            // Save snapshot for undo
+            previousRegistrySnapshot = snapshotRegistry();
+
+            for (const block of blocks) {
+                const existing = componentRegistry.get(block.id);
+                if (existing) {
+                    existing.code = block.code;
+                } else {
+                    // New component - extract name from function declaration
+                    const nameMatch = block.code.match(/function\s+(\w+)/);
+                    componentRegistry.set(block.id, {
+                        id: block.id,
+                        name: nameMatch ? nameMatch[1] : block.id,
+                        description: 'Added by AI assistant',
+                        code: block.code
+                    });
+                }
+            }
+
+            return true;
+        }
+
+        // ── Claude API Streaming ───────────────────────────────
+        async function handleSendMessage() {
+            const message = chatInput.value.trim();
+            if (!message || isStreaming) return;
+
+            // Add user message
+            addMessage('user', message);
+            conversationHistory.push({ role: 'user', content: message });
+            chatInput.value = '';
+
+            // Create streaming placeholder
+            const streamMsgEl = createStreamingMessage();
+            let fullResponse = '';
+            isStreaming = true;
+            sendBtn.disabled = true;
+
+            try {
+                console.log('[Chat] Sending to /api/chat, messages:', conversationHistory.length);
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        messages: conversationHistory,
+                        components: getComponentsArray()
+                    })
+                });
+
+                console.log('[Chat] Response status:', response.status, response.ok);
+
+                if (!response.ok) {
+                    const err = await response.json();
+                    throw new Error(err.error || `Server error: ${response.status}`);
+                }
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = '';
+                let chunkCount = 0;
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) {
+                        console.log('[Chat] Reader done. Total chunks:', chunkCount, 'Remaining buffer:', buffer.length, 'chars');
+                        if (buffer.length > 0) console.log('[Chat] Leftover buffer:', buffer.substring(0, 200));
+                        break;
+                    }
+
+                    chunkCount++;
+                    const decoded = decoder.decode(value, { stream: true });
+                    buffer += decoded;
+
+                    if (chunkCount <= 3) {
+                        console.log(`[Chat] Chunk #${chunkCount} (${decoded.length} chars):`, decoded.substring(0, 150));
+                    }
+
+                    // Parse complete SSE events (separated by \n\n)
+                    const events = buffer.split('\n\n');
+                    buffer = events.pop(); // Keep incomplete event in buffer
+
+                    for (const event of events) {
+                        for (const line of event.split('\n')) {
+                            if (!line.startsWith('data: ')) continue;
+
+                            try {
+                                const data = JSON.parse(line.slice(6));
+
+                                if (data.type === 'delta') {
+                                    fullResponse += data.text;
+                                    updateStreamingMessage(streamMsgEl, fullResponse);
+                                } else if (data.type === 'done') {
+                                    console.log('[Chat] Received done event');
+                                } else if (data.type === 'error') {
+                                    throw new Error(data.message);
+                                }
+                            } catch (parseErr) {
+                                if (parseErr.message !== 'Unexpected end of JSON input') {
+                                    throw parseErr;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                console.log('[Chat] Full response length:', fullResponse.length);
+                console.log('[Chat] Response preview:', fullResponse.substring(0, 200));
+
+                // Process complete response
+                finalizeStreamingMessage(streamMsgEl, fullResponse);
+                conversationHistory.push({ role: 'assistant', content: fullResponse });
+
+                // Extract and apply component updates
+                const blocks = parseComponentBlocks(fullResponse);
+                console.log('[Chat] Component blocks found:', blocks.length, blocks.map(b => b.id));
+                if (applyComponentUpdates(blocks)) {
+                    console.log('[Chat] Components updated, re-rendering app...');
+                    renderApp();
+                }
+
+            } catch (err) {
+                const textEl = streamMsgEl.querySelector('.message-text');
+                textEl.innerHTML = '';
+                textEl.className = 'message-text error-text';
+                textEl.textContent = `Error: ${err.message}`;
+            } finally {
+                isStreaming = false;
+                sendBtn.disabled = false;
+                chatInput.focus();
+            }
+        }
+
+        // ── Event Listeners ────────────────────────────────────
+        sendBtn.addEventListener('click', handleSendMessage);
+
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleSendMessage();
+            }
+        });
+
+        // Clear chat
+        document.getElementById('clearChat').addEventListener('click', () => {
+            chatContainer.innerHTML = `
+                <div class="chat-message">
+                    <div class="message-avatar">&#129302;</div>
+                    <div class="message-content">
+                        <div class="message-role">Assistant</div>
+                        <div class="message-text">Chat cleared. How can I help modify the app?</div>
+                    </div>
+                </div>
+            `;
+            conversationHistory = [];
+        });
+
+        // Undo
+        undoBtn.addEventListener('click', () => {
+            if (previousRegistrySnapshot) {
+                componentRegistry = previousRegistrySnapshot;
+                previousRegistrySnapshot = null;
+                renderApp();
+            }
+        });
+
+        // Reload
+        document.getElementById('reloadBtn').addEventListener('click', () => {
+            renderApp();
+        });
+
+        // Fullscreen
+        document.getElementById('fullscreenBtn').addEventListener('click', () => {
+            if (appIframe.requestFullscreen) {
+                appIframe.requestFullscreen();
+            }
+        });
+
+        // Export
+        document.getElementById('exportCode').addEventListener('click', () => {
+            const htmlDoc = assembleApp();
+            const blob = new Blob([htmlDoc], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'retail-banking-app.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        // Listen for build errors from iframe
+        window.addEventListener('message', (event) => {
+            if (event.data && event.data.type === 'build-error') {
+                console.error('Build error in app:', event.data.message);
+            }
+        });
+
+        // ── Initialize ─────────────────────────────────────────
+        loadInitialComponents();
+        renderApp();
+    </script>
+</body>
+</html>
